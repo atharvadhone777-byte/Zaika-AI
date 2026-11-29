@@ -1,12 +1,6 @@
 import { useMemo, useState } from "react";
 import { X } from "lucide-react";
 
-// A working autocomplete needs a vocabulary to suggest from. In production
-// this would be fetched once from a lightweight backend endpoint (or
-// bundled at build time from the same ml/data vocabulary the model uses,
-// so frontend and model never drift apart - see the project blueprint's
-// frontend wireframe notes). Kept as a local seed list here so the
-// component works standalone without adding a new API endpoint.
 const COMMON_INGREDIENTS = [
   "tomato", "onion", "garlic", "rice", "olive oil", "chicken breast", "butter",
   "flour", "egg", "milk", "basil", "parmesan cheese", "pasta", "ground beef",

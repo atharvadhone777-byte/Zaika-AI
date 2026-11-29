@@ -7,7 +7,6 @@ from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-
 class RecipeNotFoundError(Exception):
     def __init__(self, recipe_id: int):
         self.recipe_id = recipe_id
@@ -16,7 +15,6 @@ class RecipeNotFoundError(Exception):
 
 class ModelNotReadyError(Exception):
     pass
-
 
 def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=status_code, content={"error": {"code": code, "message": message}})

@@ -4,9 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dark theme ("cast iron") - the default. Values are R G B triplets (no
-   commas, no rgb() wrapper) so Tailwind can compose them with an alpha
-   channel via rgb(var(--x) / <alpha-value>) - see tailwind.config.js. */
 :root {
   color-scheme: dark;
   --color-surface: 30 33 25;
@@ -22,10 +19,6 @@
   --color-sage-soft: 36 42 31;
 }
 
-/* Light theme ("flour paper") - same hues, flipped luminance, and darker/
-   more saturated accent tones where needed to keep text contrast on a
-   light background (e.g. mustard needs to go darker to stay readable on
-   cream, not just have its background swapped). */
 html.light {
   color-scheme: light;
   --color-surface: 243 239 227;
