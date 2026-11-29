@@ -10,7 +10,8 @@ class Settings(BaseSettings):
 
     environment: str = "development"
     log_level: str = "INFO"
-
+    gemini_api_key: str
+    gemini_model: str = "gemini-3.5-flash"
     models_dir: Path = Path(__file__).resolve().parents[2] / "models" / "v1"
 
     cors_allowed_origins: list[str] = [

@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from google import genai
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -20,7 +20,9 @@ logger = get_logger(__name__)
 async def lifespan(app: FastAPI):
     from ml.inference.predictor import RecipePredictor
     from rag.vector_store import KnowledgeVectorStore
-
+    gemini_client = genai.Client(
+        api_key=settings.gemini_api_key
+    )
     logger.info("Loading model artifacts from %s ...", settings.models_dir)
     predictor = RecipePredictor(models_dir=settings.models_dir)
     vector_store = KnowledgeVectorStore.load(settings.models_dir / "rag_knowledge_store.joblib")
@@ -29,8 +31,11 @@ async def lifespan(app: FastAPI):
     app.state.predictor = predictor
     app.state.vector_store = vector_store
     app.state.recipe_service = RecipeService(predictor)
-    app.state.chat_service = ChatService(vector_store)
-
+    app.state.gemini_client = gemini_client
+    app.state.chat_service = ChatService(
+        vector_store,
+        gemini_client
+    )
     yield
 
     logger.info("Shutting down.")
