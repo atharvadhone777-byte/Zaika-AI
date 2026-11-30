@@ -15,11 +15,12 @@ export default function ChatWidget({ recipeId }) {
 
   const ask = async (question) => {
     if (!question.trim() || loading) return;
+    const history = messages.slice(-10).map((m) => ({ role: m.role, text: m.text }));
     setMessages((prev) => [...prev, { role: "user", text: question }]);
     setInput("");
     setLoading(true);
     try {
-      const res = await api.chat(question, recipeId);
+      const res = await api.chat(question, recipeId, history);
       setMessages((prev) => [...prev, { role: "assistant", text: res.answer, confidence: res.confidence }]);
     } catch (err) {
       setMessages((prev) => [...prev, { role: "assistant", text: `Something went wrong: ${err.message}`, confidence: "low" }]);
@@ -49,11 +50,11 @@ export default function ChatWidget({ recipeId }) {
         </div>
       )}
 
-      <div className="space-y-2 mb-3 max-h-64 overflow-y-auto">
+      <div className="space-y-2 mb-3 max-h-96 overflow-y-auto">
         {messages.map((m, i) => (
           <div
             key={i}
-            className={`text-sm rounded-card px-3 py-2 max-w-[90%] ${
+            className={`text-sm whitespace-pre-wrap rounded-card px-3 py-2 max-w-[90%] ${
               m.role === "user"
                 ? "bg-mustard-soft text-mustard ml-auto"
                 : "bg-surface-raised text-ink"

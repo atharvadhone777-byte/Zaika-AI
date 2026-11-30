@@ -12,7 +12,7 @@ client = genai.Client(
 response = client.models.generate_content(
     model=os.getenv(
         "GEMINI_LLM_MODEL",
-        "gemini-2.5-flash-lite"
+        "gemini-3.5-flash-lite"
     ),
     contents="Explain how to make pasta without milk."
 )

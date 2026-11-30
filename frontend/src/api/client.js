@@ -36,9 +36,10 @@ export const api = {
       body: JSON.stringify({ ingredient, recipe_id: recipeId }),
     }),
 
-  chat: (question, recipeId) =>
+  // history = previous turns [{role: "user"|"assistant", text}] so the bot remembers the chat
+  chat: (question, recipeId, history = []) =>
     request("/api/v1/chat", {
       method: "POST",
-      body: JSON.stringify({ question, recipe_id: recipeId }),
+      body: JSON.stringify({ question, recipe_id: recipeId, history }),
     }),
 };

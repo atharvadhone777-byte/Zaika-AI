@@ -25,9 +25,6 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-# Hand-curated. Each entry is deliberately short and specific - RAG works
-# best retrieving focused chunks, not long documents where the relevant
-# sentence is buried among irrelevant ones.
 SUBSTITUTION_KB: list[dict] = [
     {"id": "sub_butter_oil", "topic": "butter substitute substitution replacement alternative",
      "content": "Butter can be replaced with an equal amount of neutral oil (vegetable, canola, or light olive oil) in most savory cooking. For baking, use 3/4 the amount of oil as the butter called for, since butter also contains water that oil doesn't."},

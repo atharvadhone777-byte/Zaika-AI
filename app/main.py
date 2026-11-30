@@ -26,6 +26,7 @@ async def lifespan(app: FastAPI):
     logger.info("Loading model artifacts from %s ...", settings.models_dir)
     predictor = RecipePredictor(models_dir=settings.models_dir)
     vector_store = KnowledgeVectorStore.load(settings.models_dir / "rag_knowledge_store.joblib")
+    logger.info("LLM model: %s", settings.gemini_llm_model)
     logger.info("Loaded. Index size: %d recipes.", len(predictor.index.recipe_ids))
 
     app.state.predictor = predictor
@@ -34,7 +35,9 @@ async def lifespan(app: FastAPI):
     app.state.gemini_client = gemini_client
     app.state.chat_service = ChatService(
         vector_store,
-        gemini_client
+        gemini_client,
+        predictor=predictor,
+        model=settings.gemini_llm_model,
     )
     yield
 
