@@ -26,9 +26,11 @@ class Settings(BaseSettings):
 
     models_dir: Path = Path(__file__).resolve().parents[2] / "models" / "v1"
 
+    
     cors_allowed_origins: list[str] = [
-        "http://localhost:5173",   # Vite dev server
+        "http://localhost:5173",
         "http://localhost:3000",
+        "https://zaika-ai-six.vercel.app",
     ]
 
     default_top_k: int = 5
